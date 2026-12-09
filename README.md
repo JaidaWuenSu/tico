@@ -43,3 +43,26 @@ Full license at [ticoverse.com/license](https://ticoverse.com/license).
 ---
 
 *tico is an independent homebrew project. Not affiliated with Nintendo, Sony, or any console manufacturer. Nintendo Switch is a trademark of Nintendo Co., Ltd.*
+
+## Breaking Changes
+
+### Migration from v1.x to v2.0
+
+v2.0 is a major release with several breaking changes.
+**Please read this section carefully before upgrading.**
+
+#### 1. Package rename
+```java
+// Before (v1)
+import com.example.old.tico;
+// After (v2)
+import com.example.tico;
+```
+
+#### 2. Database migration
+Run the migration script: `flyway migrate`
+
+#### 3. API response shape
+`{ data: {...} }` → `{ items: [...] }` (paginated)
+
+See [MIGRATION-v2.md](MIGRATION-v2.md) for full details.
